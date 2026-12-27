@@ -1,47 +1,45 @@
-import org.graphstream.graph.Edge;
 import org.graphstream.graph.Node;
 import org.graphstream.graph.implementations.SingleGraph;
 
 public class GraphBuilder {
     public static SingleGraph createVonNeumanTorus(int size){
+
+        String susceptible  = "fill-color: blue;";
+
         SingleGraph graph = new SingleGraph("grid");
+
         for(int r = 1; r <= size; ++r){
             for(int c = 1; c <= size; ++c){
                 Node node = graph.addNode("r"+r+"c"+c);
+                node.addAttribute("ui.style", susceptible);
+                node.addAttribute("susceptible", 1);
+                node.addAttribute("infected", 0);
+                node.addAttribute("recovered", 0);
             }
         }
 
         for(int r = 1; r <= size; ++r){
             for(int c = 1; c <= size; ++c){
-                // vertical right with fold (special cases may be commendted to better see results)
+                // vertical with fold (special cases may be commendted to better see results)
                 if(r==1){
-                    // System.out.println("r"+r+"c"+c+"--"+"r"+size+"c"+c+"\n");
-
-                    // Edge edge = graph.addEdge("r"+r+"c"+c+"--"+"r"+size+"c"+c, 
-                    // "r"+r+"c"+c, "r"+size+"c"+c);
+                    graph.addEdge("r"+r+"c"+c+"--"+"r"+size+"c"+c, 
+                    "r"+r+"c"+c, "r"+size+"c"+c);
                 }
                 else{
-                    // System.out.println("r"+r+"c"+c+"--"+"r"+(r-1)+"c"+"\n");
-
-                    Edge edge = graph.addEdge("r"+r+"c"+c+"--"+"r"+(r-1)+"c"+c, 
+                    graph.addEdge("r"+r+"c"+c+"--"+"r"+(r-1)+"c"+c, 
                     "r"+r+"c"+c, "r"+(r-1)+"c"+c);
                 }
-                //horizontal
+                // horizontal
                 if(c==size){
-                    // System.out.println("r"+r+"c"+c+"--"+"r"+r+"c"+1+"\n");
-
-                    // Edge edge = graph.addEdge("r"+r+"c"+c+"--"+"r"+r+"c"+1, 
-                    // "r"+r+"c"+c, "r"+r+"c"+1);
+                    graph.addEdge("r"+r+"c"+c+"--"+"r"+r+"c"+1, 
+                    "r"+r+"c"+c, "r"+r+"c"+1);
                 }
                 else{
-                    // System.out.println("r"+r+"c"+c+"--"+"r"+r+"c"+(c+1)+"\n");
-
-                    Edge edge = graph.addEdge("r"+r+"c"+c+"--"+"r"+r+"c"+(c+1), 
+                    graph.addEdge("r"+r+"c"+c+"--"+"r"+r+"c"+(c+1), 
                     "r"+r+"c"+c, "r"+r+"c"+(c+1));
                 }
             }
         }
-
 
         return graph;
     }
