@@ -22,9 +22,10 @@ public class Main {
         int T = 10; // how many steps one's immune
 
         // graph
-        SingleGraph graph = GraphBuilder.createVonNeumanTorus(60);
+        // SingleGraph graph = GraphBuilder.createVonNeumanTorus(60);
+        SingleGraph graph = GraphBuilder.createMooreTorus(10);
         // displaying
-        //    graph.display(true);
+           graph.display(true);
 
         // choosing first infected
         Node randomNode = Toolkit.randomNode(graph);
